@@ -9,7 +9,7 @@ decimal prijsPerStuk = decimal.Parse(Console.ReadLine() ?? "");
 Console.Write("Aantal: ");
 int aantal = int.Parse(Console.ReadLine() ?? "");
 
-decimal subtotaal = prijsPerStuk * aantal;
+decimal subtotaal = BerekenSubtotaal(prijsPerStuk, aantal);
 decimal korting = 0;
 
 if (subtotaal >= 100)
@@ -38,3 +38,8 @@ Console.WriteLine("BTW: " + btw.ToString("C"));
 Console.WriteLine("--------------------------");
 Console.WriteLine("Te betalen: " + teBetalen.ToString("C"));
 Console.WriteLine("==========================");
+
+static decimal BerekenSubtotaal(decimal prijsPerStuk, int aantal)
+{
+    return prijsPerStuk * aantal;
+}
