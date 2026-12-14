@@ -6,22 +6,60 @@ const decimal BtwPercentage = 0.21m;
 
 Console.WriteLine("=== Kassa ===");
 
-Console.Write("Productnaam: ");
-string productnaam = Console.ReadLine() ?? "";
+string productnaam = LeesGeldigeInvoer(
+    "Productnaam: ",
+    "Ongeldige invoer. Vul een productnaam in.",
+    invoer => (!string.IsNullOrWhiteSpace(invoer), invoer.Trim()));
 
-Console.Write("Prijs per stuk: ");
-decimal prijsPerStuk = decimal.Parse(Console.ReadLine() ?? "");
+decimal prijsPerStuk = LeesGeldigeInvoer(
+    "Prijs per stuk: ",
+    "Ongeldige invoer. Vul een geldig bedrag in dat niet negatief is.",
+    invoer =>
+    {
+        bool gelukt = decimal.TryParse(invoer, out decimal waarde) && waarde >= 0;
+        return (gelukt, waarde);
+    });
 
-Console.Write("Aantal: ");
-int aantal = int.Parse(Console.ReadLine() ?? "");
+int aantal = LeesGeldigeInvoer(
+    "Aantal: ",
+    "Ongeldige invoer. Vul een geldig geheel getal in dat niet negatief is.",
+    invoer =>
+    {
+        bool gelukt = int.TryParse(invoer, out int waarde) && waarde >= 0;
+        return (gelukt, waarde);
+    });
 
-decimal subtotaal = BerekenSubtotaal(prijsPerStuk, aantal);
-decimal korting = BerekenKorting(subtotaal);
-decimal bedragNaKorting = subtotaal - korting;
-decimal btw = BerekenBtw(bedragNaKorting);
-decimal teBetalen = BerekenTeBetalenBedrag(bedragNaKorting, btw);
+try
+{
+    decimal subtotaal = BerekenSubtotaal(prijsPerStuk, aantal);
+    decimal korting = BerekenKorting(subtotaal);
+    decimal bedragNaKorting = subtotaal - korting;
+    decimal btw = BerekenBtw(bedragNaKorting);
+    decimal teBetalen = BerekenTeBetalenBedrag(bedragNaKorting, btw);
 
-ToonKassabon(productnaam, prijsPerStuk, aantal, subtotaal, korting, btw, teBetalen);
+    ToonKassabon(productnaam, prijsPerStuk, aantal, subtotaal, korting, btw, teBetalen);
+}
+catch (OverflowException)
+{
+    Console.WriteLine("De ingevoerde waarden zijn te groot om te berekenen.");
+}
+
+static T LeesGeldigeInvoer<T>(string prompt, string foutmelding, Func<string, (bool, T)> probeerTeVerwerken)
+{
+    while (true)
+    {
+        Console.Write(prompt);
+        string invoer = Console.ReadLine() ?? "";
+        (bool geldig, T waarde) = probeerTeVerwerken(invoer);
+
+        if (geldig)
+        {
+            return waarde;
+        }
+
+        Console.WriteLine(foutmelding);
+    }
+}
 
 static decimal BerekenSubtotaal(decimal prijsPerStuk, int aantal)
 {
