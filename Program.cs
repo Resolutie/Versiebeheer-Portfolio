@@ -1,3 +1,9 @@
+const decimal HogeKortingsgrens = 100m;
+const decimal HoogKortingspercentage = 0.10m;
+const decimal LageKortingsgrens = 50m;
+const decimal LaagKortingspercentage = 0.05m;
+const decimal BtwPercentage = 0.21m;
+
 Console.WriteLine("=== Kassa ===");
 
 Console.Write("Productnaam: ");
@@ -24,14 +30,14 @@ static decimal BerekenSubtotaal(decimal prijsPerStuk, int aantal)
 
 static decimal BerekenKorting(decimal subtotaal)
 {
-    if (subtotaal >= 100)
+    if (subtotaal >= HogeKortingsgrens)
     {
-        return subtotaal * 0.10m;
+        return subtotaal * HoogKortingspercentage;
     }
 
-    if (subtotaal >= 50)
+    if (subtotaal >= LageKortingsgrens)
     {
-        return subtotaal * 0.05m;
+        return subtotaal * LaagKortingspercentage;
     }
 
     return 0;
@@ -39,7 +45,7 @@ static decimal BerekenKorting(decimal subtotaal)
 
 static decimal BerekenBtw(decimal bedragNaKorting)
 {
-    return bedragNaKorting * 0.21m;
+    return bedragNaKorting * BtwPercentage;
 }
 
 static decimal BerekenTeBetalenBedrag(decimal bedragNaKorting, decimal btw)
