@@ -13,7 +13,7 @@ decimal subtotaal = BerekenSubtotaal(prijsPerStuk, aantal);
 decimal korting = BerekenKorting(subtotaal);
 decimal bedragNaKorting = subtotaal - korting;
 decimal btw = BerekenBtw(bedragNaKorting);
-decimal teBetalen = bedragNaKorting + btw;
+decimal teBetalen = BerekenTeBetalenBedrag(bedragNaKorting, btw);
 
 Console.WriteLine();
 Console.WriteLine("==========================");
@@ -52,4 +52,9 @@ static decimal BerekenKorting(decimal subtotaal)
 static decimal BerekenBtw(decimal bedragNaKorting)
 {
     return bedragNaKorting * 0.21m;
+}
+
+static decimal BerekenTeBetalenBedrag(decimal bedragNaKorting, decimal btw)
+{
+    return bedragNaKorting + btw;
 }
