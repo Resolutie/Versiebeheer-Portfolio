@@ -15,19 +15,7 @@ decimal bedragNaKorting = subtotaal - korting;
 decimal btw = BerekenBtw(bedragNaKorting);
 decimal teBetalen = BerekenTeBetalenBedrag(bedragNaKorting, btw);
 
-Console.WriteLine();
-Console.WriteLine("==========================");
-Console.WriteLine("         KASSABON");
-Console.WriteLine("==========================");
-Console.WriteLine("Product: " + productnaam);
-Console.WriteLine("Prijs per stuk: " + prijsPerStuk.ToString("C"));
-Console.WriteLine("Aantal: " + aantal);
-Console.WriteLine("Subtotaal: " + subtotaal.ToString("C"));
-Console.WriteLine("Korting: " + korting.ToString("C"));
-Console.WriteLine("BTW: " + btw.ToString("C"));
-Console.WriteLine("--------------------------");
-Console.WriteLine("Te betalen: " + teBetalen.ToString("C"));
-Console.WriteLine("==========================");
+ToonKassabon(productnaam, prijsPerStuk, aantal, subtotaal, korting, btw, teBetalen);
 
 static decimal BerekenSubtotaal(decimal prijsPerStuk, int aantal)
 {
@@ -57,4 +45,28 @@ static decimal BerekenBtw(decimal bedragNaKorting)
 static decimal BerekenTeBetalenBedrag(decimal bedragNaKorting, decimal btw)
 {
     return bedragNaKorting + btw;
+}
+
+static void ToonKassabon(
+    string productnaam,
+    decimal prijsPerStuk,
+    int aantal,
+    decimal subtotaal,
+    decimal korting,
+    decimal btw,
+    decimal teBetalen)
+{
+    Console.WriteLine();
+    Console.WriteLine("==========================");
+    Console.WriteLine("         KASSABON");
+    Console.WriteLine("==========================");
+    Console.WriteLine("Product: " + productnaam);
+    Console.WriteLine("Prijs per stuk: " + prijsPerStuk.ToString("C"));
+    Console.WriteLine("Aantal: " + aantal);
+    Console.WriteLine("Subtotaal: " + subtotaal.ToString("C"));
+    Console.WriteLine("Korting: " + korting.ToString("C"));
+    Console.WriteLine("BTW: " + btw.ToString("C"));
+    Console.WriteLine("--------------------------");
+    Console.WriteLine("Te betalen: " + teBetalen.ToString("C"));
+    Console.WriteLine("==========================");
 }
